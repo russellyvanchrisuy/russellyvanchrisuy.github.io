@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Russell Yvan Chris E. Uy — Computer Engineer & IT Infrastructure</title>
+<meta name="description" content="Computer Engineer specializing in IT support, systems administration, virtualization and network infrastructure for healthcare environments.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0507; --bg2:#12080b; --card:#170b0f; --line:rgba(255,255,255,.08);
+  --text:#f3ebe6; --muted:#a3928f; --dim:#5e4d4c;
+  --accent:#e0242f; --accent2:#ff4d4d; --accent-soft:rgba(224,36,47,.14);
+  --glow:radial-gradient(60% 50% at 50% 0%,rgba(224,36,47,.22),transparent 70%);
+}
+:root[data-theme="light"]{
+  --bg:#faf6f3; --bg2:#f3ece7; --card:#ffffff; --line:rgba(30,10,10,.1);
+  --text:#1c1112; --muted:#6b5a58; --dim:#b3a5a2;
+  --accent:#c8141f; --accent2:#e0242f; --accent-soft:rgba(200,20,31,.08);
+  --glow:radial-gradient(60% 50% at 50% 0%,rgba(224,36,47,.12),transparent 70%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+.marquee-clip{overflow:hidden;padding:20px 0}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;overflow-x:hidden;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"JetBrains Mono",monospace}
+.display{font-family:"Bricolage Grotesque",sans-serif;letter-spacing:-.03em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:110px 0;position:relative}
+.accent{color:var(--accent)}
+
+/* NAV */
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(1180px,calc(100% - 24px));
+  display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:999px;
+  background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-family:"Bricolage Grotesque";font-size:20px;letter-spacing:.02em}
+.logo .mark{width:32px;height:32px;border-radius:10px;background:var(--accent);display:grid;place-items:center;color:#fff;font-size:14px}
+.links{display:flex;gap:4px}
+.links a{font-size:13px;color:var(--muted);padding:7px 14px;border-radius:999px;transition:.2s}
+.links a:hover,.links a.active{color:var(--text);background:var(--accent-soft)}
+.nav-r{display:flex;gap:8px}
+.icon-btn{height:36px;min-width:36px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;font-size:13px;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:var(--accent)}
+.icon-btn svg{width:16px;height:16px}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;text-align:center;background:var(--glow);padding-top:120px}
+.pill{display:inline-flex;gap:14px;align-items:center;font-size:12px;padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted)}
+.pill b{color:var(--text);font-weight:600}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e}
+.pill .clock{color:var(--accent2);background:var(--accent-soft);padding:2px 8px;border-radius:6px}
+.hero h1{font-size:clamp(44px,8.5vw,112px);line-height:.98;font-weight:800;margin:34px auto 26px;max-width:1000px}
+.hero h1 .accent{position:relative}
+.hero p.lead{max-width:640px;margin:0 auto;color:var(--muted);font-size:clamp(15px,1.6vw,18px)}
+.cta{display:flex;justify-content:center;gap:10px;margin-top:40px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;padding:13px 26px;border-radius:999px;font-weight:600;font-size:14px;transition:.25s;box-shadow:0 10px 30px -10px var(--accent)}
+.btn:hover{transform:translateY(-2px);background:var(--accent2)}
+.btn svg{width:16px;height:16px}
+.round{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;color:var(--muted);transition:.2s}
+.round:hover{color:var(--text);border-color:var(--accent)}
+.round svg{width:17px;height:17px}
+
+/* SECTION HEAD */
+.eyebrow{font-family:"JetBrains Mono";font-size:12px;color:var(--accent);letter-spacing:.14em;display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.eyebrow::after{content:"";height:1px;width:60px;background:var(--accent);opacity:.5}
+.h2{font-size:clamp(38px,6vw,76px);line-height:.95;font-weight:800;text-transform:uppercase}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:start;margin-top:50px}
+.reveal-text{font-size:clamp(18px,2vw,22px);line-height:1.6}
+.reveal-text span{color:var(--dim);transition:color .4s}
+.reveal-text span.on{color:var(--text)}
+.about-body p{color:var(--muted);margin-top:22px}
+.about-body p strong{color:var(--text);font-weight:600}
+.term{border:1px solid var(--line);background:#0d0709;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px -30px rgba(224,36,47,.35);position:sticky;top:100px}
+:root[data-theme="light"] .term{background:#1a0f11}
+.term-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.07);background:#140a0d}
+.term-bar i{width:11px;height:11px;border-radius:50%;display:block}
+.term-bar span{margin-left:auto;margin-right:auto;font-size:12px;color:#8b7775}
+.term-body{padding:18px 20px;font-size:13px;color:#e8dcd6;line-height:1.85;min-height:330px}
+.term-body .p{color:#4ade80}.term-body .path{color:#60a5fa}.term-body .k{color:#f472b6}.term-body .s{color:#fbbf24}.term-body .c{color:#8b7775}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.chips em{font-style:normal;font-size:12px;padding:2px 10px;border-radius:6px;background:rgba(224,36,47,.16);color:#ffb4b4;border:1px solid rgba(224,36,47,.3)}
+.caret{display:inline-block;width:8px;height:15px;background:#e8dcd6;vertical-align:middle;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* MARQUEE */
+.marquee{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:22px 0;transform:rotate(-1.5deg);margin:20px -20px}
+.track{display:flex;gap:28px;width:max-content;animation:scroll 40s linear infinite;font-family:"Bricolage Grotesque";font-weight:700;font-size:clamp(20px,3vw,32px);text-transform:uppercase;white-space:nowrap}
+.track span:nth-child(even){color:var(--accent)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:50px}
+.stat{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:26px 22px}
+.stat .n{font-family:"Bricolage Grotesque";font-weight:800;font-size:46px;line-height:1}
+.stat .n sup{color:var(--accent);font-size:24px}
+.stat .l{font-family:"JetBrains Mono";font-size:11px;color:var(--muted);letter-spacing:.12em;margin-top:10px}
+
+/* CHRONOLOGY */
+.chrono{display:grid;grid-template-columns:380px 1fr;gap:50px;margin-top:50px}
+.chrono-l{position:sticky;top:100px;align-self:start}
+.radar-card{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:18px}
+.radar-top{display:flex;justify-content:space-between;font-family:"JetBrains Mono";font-size:10px;color:var(--muted);letter-spacing:.1em}
+.radar-top b{color:#22c55e;font-weight:500}
+.radar{width:210px;height:210px;margin:22px auto;border-radius:50%;position:relative;border:1px solid rgba(224,36,47,.35);
+  background:repeating-radial-gradient(circle,transparent 0 34px,rgba(224,36,47,.18) 35px 36px)}
+.radar::before,.radar::after{content:"";position:absolute;background:rgba(224,36,47,.2)}
+.radar::before{left:50%;top:0;bottom:0;width:1px}.radar::after{top:50%;left:0;right:0;height:1px}
+.sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(224,36,47,.55),transparent 25%);animation:spin 4s linear infinite}
+.blip{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--accent2);box-shadow:0 0 12px var(--accent2);top:32%;left:64%;animation:pulse 2s infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{opacity:.25}}
+.tl{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.tl li{border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-family:"JetBrains Mono";font-size:12px;cursor:pointer;transition:.2s;display:flex;gap:12px}
+.tl li i{font-style:normal;color:var(--accent)}
+.tl li small{display:block;color:var(--muted);font-size:11px}
+.tl li.active,.tl li:hover{border-color:var(--accent);background:var(--accent-soft)}
+.exp{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:32px;margin-bottom:22px;scroll-margin-top:100px}
+.exp .tag{font-family:"JetBrains Mono";font-size:11px;color:var(--accent);letter-spacing:.12em}
+.exp h3{font-family:"Bricolage Grotesque";font-size:clamp(24px,3vw,32px);margin:8px 0 4px;line-height:1.15}
+.exp .meta{color:var(--muted);font-size:14px}
+.exp .meta b{color:var(--accent2);font-weight:500}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:24px 0}
+.mini div{border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;background:var(--bg2)}
+.mini small{font-family:"JetBrains Mono";font-size:10px;color:var(--muted);letter-spacing:.1em;display:block}
+.mini strong{font-family:"Bricolage Grotesque";font-size:26px;color:var(--accent2)}
+.bul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.bul li{padding-left:22px;position:relative;color:var(--muted);font-size:15px}
+.bul li::before{content:">";position:absolute;left:0;color:var(--accent);font-family:"JetBrains Mono"}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:22px}
+.tags span{font-size:12px;font-family:"JetBrains Mono";padding:4px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+
+/* EDUCATION */
+.edu-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;margin-top:50px}
+.card{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:30px;transition:.3s}
+.card:hover{border-color:color-mix(in srgb,var(--accent) 50%,transparent)}
+.card h3{font-family:"Bricolage Grotesque";font-size:24px;line-height:1.2;margin:10px 0}
+.card p{color:var(--muted)}
+.cert{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px dashed var(--line)}
+.cert:last-child{border:0}
+.cert .ic{width:38px;height:38px;flex:none;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+.cert .ic svg{width:18px;height:18px}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:50px}
+.proj{border:1px solid var(--line);background:var(--card);border-radius:20px;overflow:hidden;transition:.3s}
+.proj:hover{transform:translateY(-4px);border-color:var(--accent)}
+.proj .vis{height:200px;position:relative;overflow:hidden;background:linear-gradient(135deg,#2a0b10,#0d0507);display:grid;place-items:center}
+.proj .vis svg{width:84px;height:84px;color:var(--accent2);position:relative;z-index:1;filter:drop-shadow(0 0 20px rgba(255,77,77,.5))}
+.proj .vis::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:28px 28px}
+.proj .body{padding:26px}
+.proj h3{font-family:"Bricolage Grotesque";font-size:24px;margin:8px 0}
+.proj p{color:var(--muted);font-size:15px}
+
+/* STACK */
+.stack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+.stack-grid h4{font-family:"JetBrains Mono";font-size:12px;letter-spacing:.14em;color:var(--accent);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.stack-grid ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.stack-grid li{font-size:13px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);transition:.2s}
+.stack-grid li:hover{border-color:var(--accent);color:var(--accent2)}
+
+/* CONTACT */
+.contact{text-align:center;background:var(--glow)}
+.contact .h2{font-size:clamp(40px,8vw,100px)}
+.contact p{color:var(--muted);max-width:540px;margin:22px auto 0}
+.contact-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:36px}
+.contact-links a{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--card);padding:14px 20px;border-radius:14px;font-size:14px;transition:.2s}
+.contact-links a:hover{border-color:var(--accent)}
+.contact-links svg{width:17px;height:17px;color:var(--accent)}
+footer{border-top:1px solid var(--line);padding:26px 0;font-family:"JetBrains Mono";font-size:12px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+.fade{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.fade.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .links{display:none}
+  .about-grid,.chrono,.edu-grid,.proj-grid,.stack-grid{grid-template-columns:minmax(0,1fr)}
+  .radar-top{flex-wrap:wrap;gap:6px}
+  .exp h3,.card h3{overflow-wrap:anywhere}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .chrono-l,.term{position:static}
+  .exp{padding:22px}
+  .mini strong{font-size:20px}
+  section{padding:80px 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fade{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#home" class="logo"><span class="mark">RU</span>RUSSELL</a>
+  <div class="links">
+    <a href="#home" class="active">Home</a>
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#stack">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-r">
+    <a class="icon-btn" href="https://github.com/TripFace24" target="_blank" rel="noopener" id="ghLink" aria-label="GitHub">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+      <span>GitHub</span>
+    </a>
+    <button class="icon-btn" id="theme" aria-label="Toggle theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="home">
+  <div class="wrap">
+    <div class="pill fade"><span class="dot"></span><b>Cabadbaran, Philippines</b><span>PHT (UTC+8)</span><span class="clock mono" id="clock">--:--</span></div>
+    <h1 class="display fade">Keeping critical systems <span class="accent">online.</span></h1>
+    <p class="lead fade">Computer Engineer and IT Technical Support specialist in healthcare. I virtualize servers, harden networks, and keep Hospital Information Systems running so clinicians never have to think about IT.</p>
+    <div class="cta fade">
+      <a class="btn" href="Russell-Uy-Resume.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>Download Resume</a>
+      <a class="round" href="mailto:uy.russellyvan24@gmail.com" aria-label="Email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+      <a class="round" href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6.1V21h-4v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a>
+      <button class="round" id="copyMail" aria-label="Copy email" style="cursor:pointer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow">01 / ABOUT</div>
+    <h2 class="h2 display">Securing the <span class="accent">invisible.</span><br>Supporting the <span class="accent">essential.</span></h2>
+    <div class="about-grid">
+      <div class="about-body">
+        <p class="reveal-text" id="reveal">Computer Engineering graduate with hands-on experience as an IT Technical Support Assistant in a healthcare environment, ensuring the reliable operation of critical IT services where downtime is not an option.</p>
+        <p>I troubleshoot hardware, software, network and system-level issues, support <strong>Hospital Information Systems (HIS)</strong>, and maintain the infrastructure behind them, from Proxmox hypervisors and RAID arrays to switches, firewalls and Wi-Fi.</p>
+        <p>My foundation spans <strong>systems administration</strong>, <strong>network administration</strong> and <strong>IT operations</strong>, backed by CCNAv7 training and a CSC Professional eligibility.</p>
+        <p>For me, good IT is invisible: staff log in, systems respond, data is safe, and patients get care without interruption.</p>
+      </div>
+      <div class="term">
+        <div class="term-bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="mono">infra.sh — bash</span></div>
+        <div class="term-body mono" id="term"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-clip"><div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div></div>
+
+<!-- STATS -->
+<section style="padding-top:80px;padding-bottom:40px">
+  <div class="wrap">
+    <div class="eyebrow">AT A GLANCE</div>
+    <div class="stats">
+      <div class="stat fade"><div class="n" data-count="4">0</div><div class="l">YEARS · BS CPE</div></div>
+      <div class="stat fade"><div class="n"><span data-count="2">0</span><sup>×</sup></div><div class="l">RAID LEVELS DEPLOYED</div></div>
+      <div class="stat fade"><div class="n" data-count="2">0</div><div class="l">CERTIFICATIONS</div></div>
+      <div class="stat fade"><div class="n">24<sup>/7</sup></div><div class="l">HOSPITAL UPTIME</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="chrono">
+      <div class="chrono-l">
+        <h2 class="h2 display">The<br><span class="accent">Chronology.</span></h2>
+        <p style="color:var(--muted);margin:16px 0 26px">A trace of infrastructure work, academic milestones and builds.</p>
+        <div class="radar-card">
+          <div class="radar-top"><b>● SYSTEM ACTIVE</b><span>LOC: 8.95° N, 125.53° E</span></div>
+          <div class="radar"><div class="sweep"></div><div class="blip"></div></div>
+          <ul class="tl">
+            <li class="active" data-t="exp1"><i>01</i><div>IT Technical Support Assistant<small>ACE Medical Center – Butuan</small></div></li>
+            <li data-t="exp2"><i>02</i><div>BS Computer Engineering<small>USTP – Cagayan de Oro</small></div></li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <article class="exp fade" id="exp1">
+          <div class="tag">[EXP-01]</div>
+          <h3>IT Technical Support Assistant</h3>
+          <div class="meta"><b>December 2025 – Present</b> · Allied Care Experts Medical Center – Butuan Inc. · Butuan, PH (On-site)</div>
+          <div class="mini">
+            <div><small>VIRTUALIZATION</small><strong>Proxmox</strong></div>
+            <div><small>STORAGE</small><strong>RAID 1/5</strong></div>
+            <div><small>COVERAGE</small><strong>24/7</strong></div>
+          </div>
+          <ul class="bul">
+            <li>Deployed and configured Proxmox Virtual Environment (PVE) for hospital server virtualization.</li>
+            <li>Implemented RAID 1 for operating system redundancy and RAID 5 for fault-tolerant data storage.</li>
+            <li>Managed and maintained hospital network infrastructure including switches, routers, firewalls, and Wi-Fi systems.</li>
+            <li>Supported and troubleshot Hospital Information Systems (HIS) to ensure uninterrupted healthcare operations.</li>
+            <li>Installed, configured, and maintained servers, workstations, printers, and network devices.</li>
+            <li>Performed system monitoring, preventive maintenance, software deployment, and troubleshooting.</li>
+            <li>Provided technical support to hospital staff and resolved hardware, software, and connectivity issues.</li>
+            <li>Assisted in IT infrastructure planning, documentation, and system upgrades.</li>
+          </ul>
+          <div class="tags"><span>Proxmox VE</span><span>RAID</span><span>HIS</span><span>Firewalls</span><span>VLANs</span><span>Wi-Fi</span><span>Windows</span><span>Printers</span><span>Documentation</span></div>
+        </article>
+        <article class="exp fade" id="exp2">
+          <div class="tag">[EDU-01]</div>
+          <h3>Bachelor of Science in Computer Engineering</h3>
+          <div class="meta"><b>2021 – 2025</b> · University of Science and Technology of Southern Philippines · Cagayan de Oro City</div>
+          <div class="mini">
+            <div><small>DEGREE</small><strong>BS CpE</strong></div>
+            <div><small>CAPSTONE</small><strong>CV + IoT</strong></div>
+            <div><small>CERTS</small><strong>CCNAv7</strong></div>
+          </div>
+          <ul class="bul">
+            <li>Built ESPFire, a computer vision-based early fire and smoke detection system with real-time monitoring and alerts.</li>
+            <li>Built SegreGreate, an IoT reverse-incentive vending machine that rewards proper waste segregation with redeemable points.</li>
+            <li>Completed CCNAv7: Switching, Routing, and Wireless Essentials.</li>
+          </ul>
+          <div class="tags"><span>Computer Vision</span><span>IoT</span><span>Embedded Systems</span><span>Networking</span></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTS -->
+<section id="education" style="padding-top:40px">
+  <div class="wrap">
+    <div class="eyebrow">02 / CREDENTIALS</div>
+    <h2 class="h2 display">Education &amp; <span class="accent">Certs.</span></h2>
+    <div class="edu-grid">
+      <div class="card fade">
+        <div class="tag mono" style="font-size:11px;color:var(--accent);letter-spacing:.12em">2021 – 2025</div>
+        <h3>University of Science and Technology of Southern Philippines</h3>
+        <p>Bachelor of Science in Computer Engineering · Cagayan de Oro City</p>
+      </div>
+      <div class="card fade">
+        <div class="cert"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg></div><div><b>Career Service Professional Eligibility</b><p style="font-size:14px">Civil Service Commission (CSC Professional)</p></div></div>
+        <div class="cert"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 17.5h.01M10 17.5h.01M12 3v11M8 7l4-4 4 4"/></svg></div><div><b>CCNAv7</b><p style="font-size:14px">Switching, Routing, and Wireless Essentials</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="eyebrow">03 / PROJECTS</div>
+    <h2 class="h2 display">University <span class="accent">Builds.</span></h2>
+    <div class="proj-grid">
+      <article class="proj fade">
+        <div class="vis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22c4 0 7-3 7-7 0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-3 3-5 5-5 8 0 4 3 7 7 7Z"/></svg></div>
+        <div class="body"><span class="tag mono" style="font-size:11px;color:var(--accent);letter-spacing:.12em">COMPUTER VISION</span>
+          <h3>ESPFire</h3>
+          <p>A computer vision-based early fire detection system that spots fire and smoke in real time, with live monitoring and alert capabilities.</p>
+          <div class="tags"><span>Computer Vision</span><span>ESP32</span><span>Real-time Alerts</span></div></div>
+      </article>
+      <article class="proj fade">
+        <div class="vis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 19H4.8a1.8 1.8 0 0 1-1.6-2.7L7 9.7M11 19h8.2a1.8 1.8 0 0 0 1.6-2.7l-1.2-2.1M14 16l-3 3 3 3M8.3 13.6 7 9.7l-3.9 1.1M9.3 5.3l1-1.8a1.8 1.8 0 0 1 3.2 0l3.8 6.6M13.4 9.6l3.9-1.1-1.3-3.9"/></svg></div>
+        <div class="body"><span class="tag mono" style="font-size:11px;color:var(--accent);letter-spacing:.12em">IOT · SUSTAINABILITY</span>
+          <h3>SegreGreate</h3>
+          <p>An IoT-based reverse-incentive vending machine that converts segregated waste into redeemable reward points to encourage proper disposal.</p>
+          <div class="tags"><span>IoT</span><span>Sensors</span><span>Rewards System</span></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section id="stack">
+  <div class="wrap">
+    <div class="eyebrow">04 / SKILLS</div>
+    <h2 class="h2 display">The <span class="accent">Stack.</span></h2>
+    <p style="color:var(--muted);max-width:560px;margin-top:16px">The systems, networks and support tooling I use to keep enterprise and healthcare environments reliable.</p>
+    <div class="stack-grid">
+      <div class="card fade"><h4>▣ SYSTEMS ADMIN</h4><ul><li>Proxmox VE</li><li>Virtualization</li><li>Server Deployment</li><li>Server Management</li><li>RAID 1 &amp; RAID 5</li><li>Storage Management</li><li>Backup &amp; Recovery</li></ul></div>
+      <div class="card fade"><h4>⇄ NETWORK ADMIN</h4><ul><li>Switch Configuration</li><li>Router Configuration</li><li>Firewall Management</li><li>VLANs</li><li>LAN/WAN Troubleshooting</li><li>Wi-Fi Infrastructure</li><li>TCP/IP Networking</li></ul></div>
+      <div class="card fade"><h4>✚ IT SUPPORT</h4><ul><li>Hardware Troubleshooting</li><li>Software Troubleshooting</li><li>Windows Administration</li><li>Printer &amp; Peripherals</li><li>End-User Support</li><li>HIS Support</li><li>IT Documentation</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content:center">05 / CONTACT</div>
+    <h2 class="h2 display">Let's keep it <span class="accent">running.</span></h2>
+    <p>Open to IT support, systems administration and network roles. Reach out and I'll get back to you.</p>
+    <div class="contact-links">
+      <a href="mailto:uy.russellyvan24@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>uy.russellyvan24@gmail.com</a>
+      <a href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6 7-12a7 7 0 1 0-14 0c0 6 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Cabadbaran, Agusan del Norte, PH</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> Russell Yvan Chris E. Uy</span><span>Built with HTML, CSS &amp; JS</span></div></footer>
+
+<script>
+// theme
+const root=document.documentElement;
+try{const t=localStorage.getItem('theme');if(t)root.dataset.theme=t}catch(e){}
+document.getElementById('theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
+
+// clock
+const clk=document.getElementById('clock');
+const tick=()=>clk.textContent=new Date().toLocaleTimeString('en-US',{timeZone:'Asia/Manila',hour:'numeric',minute:'2-digit'});
+tick();setInterval(tick,10000);
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+// copy email
+document.getElementById('copyMail').onclick=e=>{navigator.clipboard?.writeText('uy.russellyvan24@gmail.com');e.currentTarget.style.borderColor='var(--accent)'};
+
+// marquee
+const roles=['IT Technical Support','Systems Administrator','Network Administrator','Computer Engineer','Virtualization','HIS Support','Infrastructure','Backup & Recovery'];
+const tr=document.getElementById('track');
+tr.innerHTML=[...roles,...roles].map(r=>`<span>${r}</span><span>✦</span>`).join('');
+
+// word reveal
+const rv=document.getElementById('reveal');
+rv.innerHTML=rv.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');
+const words=[...rv.querySelectorAll('span')];
+const onScroll=()=>{const r=rv.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));
+  const n=Math.round(p*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<n));};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+// terminal typing
+const lines=[
+ `<span class="p">russell@acemc</span>:<span class="path">~/infra</span>$ cat profile.sh`,
+ `<span class="k">ROLE</span>=<span class="s">"IT Technical Support"</span>`,
+ `<span class="k">FOCUS</span>=<span class="s">"healthcare infrastructure"</span>`,
+ `<span class="k">CARES_ABOUT</span>=(<span class="s">"uptime" "redundancy" "users"</span>)`,
+ `<span class="p">russell@acemc</span>:<span class="path">~/infra</span>$ pvesm status <span class="c"># storage</span>`,
+ `<span class="c">raid1-os   active  mirrored  ✓</span>`,
+ `<span class="c">raid5-data active  parity    ✓</span>`,
+ `<span class="p">russell@acemc</span>:<span class="path">~/infra</span>$ ls ./toolkit`,
+ `<div class="chips"><em>Proxmox VE</em><em>RAID</em><em>VLANs</em><em>Firewalls</em><em>TCP/IP</em><em>Windows</em><em>HIS</em></div>`,
+ `<span class="p">russell@acemc</span>:<span class="path">~/infra</span>$ <span class="caret"></span>`
+];
+const term=document.getElementById('term');let li=0,started=false;
+const addLine=()=>{if(li>=lines.length)return;const d=document.createElement('div');d.innerHTML=lines[li++];term.appendChild(d);setTimeout(addLine,380)};
+// fade-ins + counters + terminal start
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;
+  if(el===term){if(!started){started=true;addLine()}return}
+  el.classList.add('in');
+  el.querySelectorAll('[data-count]').forEach(c=>{const t=+c.dataset.count;let v=0;const s=setInterval(()=>{c.textContent=++v;if(v>=t)clearInterval(s)},180)});
+  io.unobserve(el)}),{threshold:.15});
+document.querySelectorAll('.fade').forEach(el=>io.observe(el));io.observe(term);
+
+// timeline
+document.querySelectorAll('.tl li').forEach(li=>li.onclick=()=>document.getElementById(li.dataset.t).scrollIntoView({behavior:'smooth'}));
+const exps=[...document.querySelectorAll('.exp')];
+const secs=[...document.querySelectorAll('header[id],section[id]')];const navA=[...document.querySelectorAll('.links a')];
+addEventListener('scroll',()=>{
+  let cur=exps[0].id;exps.forEach(x=>{if(x.getBoundingClientRect().top<innerHeight*.5)cur=x.id});
+  document.querySelectorAll('.tl li').forEach(l=>l.classList.toggle('active',l.dataset.t===cur));
+  let s='home';secs.forEach(x=>{if(x.getBoundingClientRect().top<innerHeight*.4)s=x.id});
+  navA.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+s||(s==='education'&&a.getAttribute('href')==='#experience')));
+},{passive:true});
+</script>
+</body>
+</html>
