@@ -28,7 +28,6 @@
 .accent{background:linear-gradient(100deg,var(--accent) 10%,var(--accent3) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;overflow-x:clip}
-.marquee-clip{overflow:hidden;padding:20px 0}
 body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;overflow-x:hidden;transition:background .3s,color .3s}
 a{color:inherit;text-decoration:none}
 .mono{font-family:"JetBrains Mono",monospace}
@@ -93,9 +92,21 @@ nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width
 @keyframes blink{50%{opacity:0}}
 
 /* MARQUEE */
-.marquee{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:22px 0;transform:rotate(-1.5deg);margin:20px -20px}
-.track{display:flex;gap:28px;width:max-content;animation:scroll 40s linear infinite;font-family:"Bricolage Grotesque";font-weight:700;font-size:clamp(20px,3vw,32px);text-transform:uppercase;white-space:nowrap}
-.track span:nth-child(even){color:var(--warm)}
+/* crossed ribbons */
+.ribbons{position:relative;height:clamp(200px,24vw,280px);overflow:hidden;display:grid;place-items:center}
+.ribbon{position:absolute;left:-6%;width:112%;overflow:hidden;padding:14px 0}
+.ribbon.a{z-index:2;transform:rotate(-4deg);background:linear-gradient(90deg,var(--accent),var(--accent3) 55%,var(--accent));background-size:200% 100%;
+  animation:hue 8s linear infinite;box-shadow:0 24px 60px -24px rgba(var(--acc-rgb),.7)}
+.ribbon.b{z-index:1;transform:rotate(3.5deg);background:var(--bg2);border-block:1px solid var(--line)}
+@keyframes hue{to{background-position:200% 0}}
+.track{display:flex;align-items:center;gap:26px;width:max-content;animation:scroll 38s linear infinite;font-family:"Bricolage Grotesque";font-weight:800;font-size:clamp(20px,3vw,34px);text-transform:uppercase;white-space:nowrap;letter-spacing:-.01em}
+.ribbon.a .track{color:var(--on-accent)}
+.ribbon.b .track{animation-direction:reverse;animation-duration:46s;font-size:clamp(16px,2.2vw,24px)}
+.ribbon.b .track .w{color:transparent;-webkit-text-stroke:1.2px color-mix(in srgb,var(--text) 70%,transparent)}
+.ribbon.b .track .w:nth-of-type(3n){color:var(--warm);-webkit-text-stroke:0}
+.track .sep{width:.8em;height:.8em;flex:none;animation:spin 6s linear infinite}
+.ribbon.a .sep{color:var(--on-accent)}.ribbon.b .sep{color:var(--accent)}
+.track .idx{font-family:"JetBrains Mono";font-size:.42em;font-weight:500;opacity:.7;align-self:flex-start;margin:.35em -14px 0 0}
 @keyframes scroll{to{transform:translateX(-50%)}}
 
 /* STATS */
@@ -116,8 +127,25 @@ nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width
   background:repeating-radial-gradient(circle,transparent 0 34px,rgba(var(--acc-rgb),.18) 35px 36px)}
 .radar::before,.radar::after{content:"";position:absolute;background:rgba(var(--acc-rgb),.2)}
 .radar::before{left:50%;top:0;bottom:0;width:1px}.radar::after{top:50%;left:0;right:0;height:1px}
-.sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(var(--acc-rgb),.55),transparent 25%);animation:spin 4s linear infinite}
-.blip{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--warm);box-shadow:0 0 12px var(--warm);top:32%;left:64%;animation:pulse 2s infinite}
+.sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 270deg,rgba(var(--acc-rgb),.05) 290deg,rgba(var(--acc-rgb),.6) 360deg);animation:spin 4s linear infinite}
+.sweep::after{content:"";position:absolute;left:50%;top:0;width:2px;height:50%;margin-left:-1px;background:linear-gradient(to bottom,var(--accent2),transparent);box-shadow:0 0 10px var(--accent2)}
+.wave{position:absolute;inset:50%;border-radius:50%;border:1px solid rgba(var(--acc-rgb),.6);animation:wave 4s ease-out infinite}
+.wave.w2{animation-delay:2s}
+@keyframes wave{from{inset:50%;opacity:1}to{inset:-6%;opacity:0}}
+.blip{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--warm);box-shadow:0 0 12px var(--warm);opacity:.15;animation:blip 4s linear infinite}
+.blip::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--warm);opacity:0;animation:ping 4s ease-out infinite;animation-delay:inherit}
+.blip.b1{top:26%;left:66%;animation-delay:-3.6s}
+.blip.b2{top:70%;left:72%;animation-delay:-2.6s}
+.blip.b3{top:58%;left:24%;animation-delay:-1.2s}
+@keyframes blip{0%{opacity:1;transform:scale(1.4)}8%{transform:scale(1)}70%{opacity:.35}100%{opacity:.15}}
+@keyframes ping{0%{opacity:.9;transform:scale(.6)}40%{opacity:0;transform:scale(3.2)}100%{opacity:0}}
+.radar-core{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+.radar-read{display:flex;justify-content:space-between;font-family:"JetBrains Mono";font-size:10px;color:var(--muted);letter-spacing:.1em;margin-top:-8px}
+.radar-read b{color:var(--accent);font-weight:500}
+.radar-top b i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#22c55e;margin-right:6px;vertical-align:middle;animation:pulse 1.2s infinite}
+.tl li.active{position:relative;overflow:hidden}
+.tl li.active::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(var(--acc-rgb),.18) 50%,transparent 70%);transform:translateX(-100%);animation:shine 3s ease-in-out infinite}
+@keyframes shine{60%,100%{transform:translateX(100%)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes pulse{50%{opacity:.25}}
 .tl{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:8px}
@@ -194,8 +222,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .mini strong{font-size:20px}
   section{padding:80px 0}
 }
-@media (prefers-reduced-motion:reduce){*:not(.track){animation:none!important;transition:none!important}.fade{opacity:1;transform:none}}
-.marquee:hover .track{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}}
+.ribbon:hover .track{animation-play-state:paused}
 </style>
 </head>
 <body>
@@ -260,7 +288,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   </div>
 </section>
 
-<div class="marquee-clip"><div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div></div>
+<div class="ribbons" aria-hidden="true">
+  <div class="ribbon b"><div class="track" id="trackB"></div></div>
+  <div class="ribbon a"><div class="track" id="track"></div></div>
+</div>
 
 <!-- STATS -->
 <section style="padding-top:80px;padding-bottom:40px">
@@ -283,8 +314,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
         <h2 class="h2 display">The<br><span class="accent">Chronology.</span></h2>
         <p style="color:var(--muted);margin:16px 0 26px">A trace of infrastructure work, academic milestones and builds.</p>
         <div class="radar-card">
-          <div class="radar-top"><b>● SYSTEM ACTIVE</b><span>LOC: 8.95° N, 125.53° E</span></div>
-          <div class="radar"><div class="sweep"></div><div class="blip"></div></div>
+          <div class="radar-top"><b><i></i>SYSTEM ACTIVE</b><span>LOC: 8.95° N, 125.53° E</span></div>
+          <div class="radar"><div class="wave"></div><div class="wave w2"></div><div class="sweep"></div><div class="blip b1"></div><div class="blip b2"></div><div class="blip b3"></div><div class="radar-core"></div></div>
+          <div class="radar-read"><span>SWEEP <b id="sweepDeg">000°</b></span><span>NODES <b>03</b> · UPTIME <b id="uptime">99.9%</b></span></div>
           <ul class="tl">
             <li class="active" data-t="exp1"><i>01</i><div>IT Technical Support Assistant<small>ACE Medical Center – Butuan</small></div></li>
             <li data-t="exp2"><i>02</i><div>BS Computer Engineering<small>USTP – Cagayan de Oro</small></div></li>
@@ -425,7 +457,10 @@ document.getElementById('copyMail').onclick=e=>{navigator.clipboard?.writeText('
 // marquee
 const roles=['IT Technical Support','Systems Administrator','Network Administrator','Computer Engineer','Virtualization','HIS Support','Infrastructure','Backup & Recovery'];
 const tr=document.getElementById('track');
-tr.innerHTML=[...roles,...roles].map(r=>`<span>${r}</span><span>✦</span>`).join('');
+const sep=`<svg class="sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>`;
+tr.innerHTML=[...roles,...roles].map((r,i)=>`<span class="idx">${String(i%roles.length+1).padStart(2,'0')}</span><span class="w">${r}</span>${sep}`).join('');
+const tech=['Proxmox VE','RAID 1','RAID 5','VLANs','TCP/IP','Firewalls','Hospital Info Systems','CCNAv7','Wi-Fi','Windows Admin','Storage','LAN/WAN'];
+document.getElementById('trackB').innerHTML=[...tech,...tech].map(t=>`<span class="w">${t}</span>${sep}`).join('');
 
 // word reveal
 const rv=document.getElementById('reveal');
@@ -457,6 +492,10 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
   el.querySelectorAll('[data-count]').forEach(c=>{const t=+c.dataset.count;let v=0;const s=setInterval(()=>{c.textContent=++v;if(v>=t)clearInterval(s)},180)});
   io.unobserve(el)}),{threshold:.15});
 document.querySelectorAll('.fade').forEach(el=>io.observe(el));io.observe(term);
+
+// radar readout (sweep period 4s)
+const sd=document.getElementById('sweepDeg');
+setInterval(()=>{sd.textContent=String(Math.floor((performance.now()%4000)/4000*360)).padStart(3,'0')+'°'},100);
 
 // timeline
 document.querySelectorAll('.tl li').forEach(li=>li.onclick=()=>document.getElementById(li.dataset.t).scrollIntoView({behavior:'smooth'}));
