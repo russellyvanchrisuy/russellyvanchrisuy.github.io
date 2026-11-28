@@ -9,5 +9,3 @@ python -m http.server 5510
 ```
 
 Live: https://russellyvanchrisuy.github.io/
-```
-```
