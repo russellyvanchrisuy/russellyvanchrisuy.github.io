@@ -7,3 +7,7 @@ Static site, no build step: open `index.html` or serve the folder with any stati
 ```
 python -m http.server 5510
 ```
+
+Live: https://russellyvanchrisuy.github.io/
+```
+```
